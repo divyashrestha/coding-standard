@@ -44,7 +44,10 @@ validate external input; no secrets in output or version control; honest reporti
     │   ├── standard.md                       #   "Ruby and Rails Engineering Standard" v1.0.0, §1–18
     │   ├── overrides.md                      #   project-override TEMPLATE (unfilled <placeholders>)
     │   └── examples/                         #   controller, service + readme.md (pattern format)
-    ├── rust/standard.md                      # minimal placeholder (title + 1 rule); empty overrides + examples
+    ├── rust/                                 # FULLY POPULATED: Rust
+    │   ├── standard.md                       #   "Rust Engineering Standard" v1.0.0, §1–18
+    │   ├── overrides.md                      #   project-override TEMPLATE (unfilled <placeholders>)
+    │   └── examples/                         #   controller (no framework assumed), service + readme.md
     └── typescript/standard.md                # minimal placeholder (title + 1 rule); empty overrides + examples
 ```
 
@@ -92,7 +95,7 @@ The primary language is detected from repository evidence
 |---|---|---|
 | `composer.json` | PHP | **Full**: `.agent/php/standard.md` (+ Laravel rules) |
 | `Gemfile`, `.ruby-version` | Ruby | **Full**: `.agent/ruby/standard.md` (Ruby + Rails; Rails sections apply in Rails apps) |
-| `Cargo.toml` | Rust | minimal placeholder `.agent/rust/standard.md` (title + 1 rule) |
+| `Cargo.toml` | Rust | **Full**: `.agent/rust/standard.md` (Rust; no framework assumed; `unsafe` review) |
 | `package.json` | TypeScript or JavaScript | minimal placeholder `.agent/typescript/standard.md` (title + 1 rule) |
 | `pyproject.toml`, `requirements.txt` | Python | None shipped; `.agent/basic-standard.md` applies |
 | `go.mod` | Go | None shipped; `.agent/basic-standard.md` applies |
@@ -244,11 +247,10 @@ in the current files (not fixed by this README; listed for honesty and follow-up
   overlapping Principles/Naming/Structure/Changes/Input and errors/Security/
   Testing/Delivery), plus trailing blank lines.
 - **Normative-keyword spelling differs**: front matter `MUST_NOT`, body `MUST NOT`.
-- **Ruby/Rust/TypeScript standards are placeholders**: a title + a single rule
-  (`use snake case`) each; Rust and
-  TypeScript files are titled **`# Ruby standard`** with `- use snake case`
-  (copy-paste), which contradicts those languages' naming conventions and the
-  basic rule "follow language casing". No examples shipped for them.
+- **`.agent/typescript/` standard is a placeholder**: `# Ruby standard` +
+  `- use snake case` (copy-paste) titled `# Ruby standard`, which contradicts
+  TypeScript naming conventions and the basic rule "follow language casing".
+  No examples shipped. (`.agent/php/`, `.agent/ruby/`, `.agent/rust/` are full.)
 - **`.agent/language/` fallback is empty**; **Python and Go** are listed in
   language detection but ship no `.agent/python` / `.agent/go`; no
   `.agent/javascript`.
@@ -258,8 +260,7 @@ in the current files (not fixed by this README; listed for honesty and follow-up
   repo itself contains no PHP/Laravel project. PHP versions must be confirmed
   from the consuming repo's `composer.json`/`composer.lock`.
 - **Zero-byte skeletons** tracked in git: `.agent/language/{standard,overrides}`,
-  `.agent/language/examples/*`,
-  `.agent/rust/{overrides,examples/*}`, `.agent/typescript/{overrides,examples/*}`.
+  `.agent/language/examples/*`, `.agent/typescript/{overrides,examples/*}`.
   Empty `overrides.md` is harmless; empty standards/examples are not content.
 - **Minor typos/formatting** in `.agent/php/standard.md` (e.g. `Eve nt::fake()`
   for `Event::fake()`, stray double spaces at lines 270/402/502/536,
