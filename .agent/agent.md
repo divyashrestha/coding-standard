@@ -157,8 +157,6 @@ AI-compatible engineering practices for Software Engineer.
 This document is intended for developers, code reviewers, and AI coding
 assistants working in a Ruby or Rails repository.
 
-## 1.1 Normative language
-
 The terms **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, and
 **MAY** are used as follows:
 
@@ -169,6 +167,8 @@ The terms **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, and
 -   **MAY:** Optional practice selected according to project needs.
 
 
+## 1.1 Normative language
+
 Implement `basic-standard.md`.
 
 Determine the primary language from the changed files, project configuration, or user instruction. If `programming_language/<language>/standard.md` exists, follow it as an override of the basic standard.
@@ -178,3 +178,12 @@ Explicit rules in the user’s current command override both.
 Precedence: user command > language standard > basic standard.
 
 If rules conflict, apply the highest-priority rule. Ask only if the conflict is unclear or requires a breaking change.
+
+## 1.2 Git and collaboration
+
+Implement `git.md`.
+
+## 1.3 Pull request
+
+Implement `pull-request.md`.
+
