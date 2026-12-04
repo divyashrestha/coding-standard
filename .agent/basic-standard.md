@@ -131,90 +131,24 @@ database feature, or API is available without evidence from the repository.
   - Compatibility and operational impact.
   - Risks, assumptions, and follow-up work.
 
+## 11. Git and collaboration
 
+- MUST follow `.agent/git.md` when preparing or executing git command.
+- MUST inspect `git status`, the current branch, and relevant diffs before changing or committing files.
+- MUST make focused, reviewable changes.
+- MUST NOT mix unrelated features, fixes, formatting, refactoring, or   dependency upgrades in one change.
+- MUST NOT commit secrets, credentials, tokens, private keys, or real personal data.
+- MUST use clear, conventional commit messages.
+- MUST run relevant validation before committing.
+- MUST report exact validation commands and their actual results.
+- SHOULD use a descriptive branch name.
+- SHOULD stage files deliberately after reviewing the diff.
+- SHOULD provide a pull-request description with summary, validation evidence, operational impact, nd remaining risks.
+- MUST NOT force-push, reset, rebase, stash, or discard user changes without understanding the impact and obtaining appropriate approval.
 
+## 12. Pull requests
 
-
-
-
-
-
-
-
-
-
-# Basic coding standard
-
-Apply these rules to all programming languages unless a language standard or explicit
-user instruction overrides them.
-
-## Principles
-
-- DRY: Do not duplicate the same logic or business rule. Extract shared logic only when
-  it represents the same concept.
-- KISS: Use the simplest solution that correctly meets the requirement.
-- YAGNI: Do not add features, abstractions, or flexibility that were not requested.
-- SOLID: Keep responsibilities focused, reduce unnecessary coupling, and depend on
-  stable abstractions where useful.
-- Least astonishment: Code should behave as a reasonable developer expects.
-
-## Naming
-
-- Use descriptive names that reveal intent.
-- Avoid vague names: `data`, `temp`, `foo`, `flag`, `manager`, `utils`.
-- Name functions with verbs: `calculateTotal`, `sendEmail`, `isValidUser`.
-- Name variables with nouns: `userEmail`, `totalPrice`, `activeSubscriptions`.
-- Use positive boolean names: `isActive`, `hasPermission`, `canEdit`.
-- Follow the language and project’s established casing conventions.
-
-## Structure
-
-- Keep functions, classes, and modules focused on one responsibility.
-- Keep functions short and easy to understand.
-- Avoid deep nesting; use early returns and guard clauses.
-- Avoid global mutable state and hidden side effects.
-- Keep UI, business logic, data access, and infrastructure separated.
-- Do not create unnecessary abstraction, layers, interfaces, or design patterns.
-
-## Changes
-
-- Make the smallest change that fully solves the requested task.
-- Inspect existing code, tests, and conventions before editing.
-- Follow existing project patterns.
-- Preserve existing behaviour and public interfaces unless explicitly requested.
-- Do not refactor, rename, reformat, or change unrelated code.
-- Do not add dependencies without approval.
-- Do not invent requirements, APIs, fields, or business rules.
-
-## Input and errors
-
-- Validate external input at system boundaries.
-- Fail explicitly; never silently swallow errors.
-- Use the project’s existing error-handling, logging, and exception patterns.
-- Return safe, useful messages to users.
-- Do not expose stack traces, internal paths, database errors, secrets, or credentials.
-
-## Security
-
-- Treat all external input as untrusted.
-- Use parameterized queries or safe query-builder/ORM patterns.
-- Encode output according to its destination.
-- Require authentication and authorization for protected operations.
-- Deny by default.
-- Never hard-code secrets, API keys, tokens, passwords, or private keys.
-
-## Testing
-
-- Add or update tests for meaningful behaviour changes.
-- Test observable behaviour, not private implementation details.
-- Cover normal paths, edge cases, invalid input, and failure paths.
-- Keep tests deterministic, isolated, readable, and fast.
-- Use the project’s existing test framework and conventions.
-- Do not delete, weaken, or skip existing tests to make a change pass.
-
-## Delivery
-
-- Run available lint, format, type-check, build, and test commands.
-- Fix issues caused by your changes.
-- Do not leave TODOs, debug output, placeholder code, or incomplete implementations.
-- Summarize changes, affected files, tests, assumptions, and remaining risks.
+- MUST follow `.agent/pull-request.md` when creating or updating a PR.
+- MUST provide a specific title, summary, relevant changes, actual validation evidence, impact, and risks or follow-up work.
+- MUST NOT include secrets, credentials, private data, unrelated changes, or unverified claims.
+- SHOULD link the related issue, ticket, or task.
